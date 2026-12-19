@@ -30,7 +30,7 @@ Several Marketplace apps also have their own purpose-built hosting site, with a 
 * [Web3 WordPress Hosting](https://wordpress.runonflux.com) — decentralized, censorship-resistant
 * [n8n Hosting](https://n8n.runonflux.com) — self-hosted workflow automation
 * [OpenClaw AI Assistant Hosting](https://openclaw.runonflux.com) — self-hosted, model-agnostic
-* [Hermes AI Agent Hosting](https://hermes.runonflux.com) — self-host the Nous Research agent
+* [Hermes AI Agent Hosting](https://runonflux.com/apps/hermes) — self-host the Nous Research agent
 * [Orbit — Deploy with Git](https://orbit.runonflux.com) — git push-to-deploy
 
 <img src="/.gitbook/assets/Image 31.10.2025 at 10.19.jpeg" alt=""/>
