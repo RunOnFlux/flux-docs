@@ -1,6 +1,6 @@
 # Hermes Agent
 
-> 🚀 **Dedicated Hermes hosting portal:** Hermes Agent on Flux now has its own purpose-built site at **[hermes.runonflux.com](https://hermes.runonflux.com)** — one-click Hermes AI agent hosting with bring-your-own AI key and privacy-first defaults. It gives you a streamlined checkout (pay by card or subscription via Stripe, or with FLUX crypto) and a dedicated management dashboard — live CPU/RAM/disk stats, an in-browser terminal and file manager, billing and renewal controls, and a global server-location map. The Marketplace walkthrough below still applies — the configuration options are the same, and your instance runs as a standard Flux app you can also manage from [cloud.runonflux.com](https://cloud.runonflux.com).
+> 🚀 **Dedicated Hermes hosting portal:** Hermes Agent on Flux now has its own purpose-built site at **[runonflux.com/apps/hermes](https://runonflux.com/apps/hermes)** — one-click Hermes AI agent hosting with bring-your-own AI key and privacy-first defaults. It gives you a streamlined checkout (pay by card or subscription via Stripe, or with FLUX crypto) and a dedicated management dashboard — live CPU/RAM/disk stats, an in-browser terminal and file manager, billing and renewal controls, and a global server-location map. The Marketplace walkthrough below still applies — the configuration options are the same, and your instance runs as a standard Flux app you can also manage from [cloud.runonflux.com](https://cloud.runonflux.com).
 
 This guide walks you through the process of **deploying, configuring, and managing Hermes Agent** using FluxCloud. Hermes Agent is the self-improving AI agent by [Nous Research](https://nousresearch.com) — it ships a browser dashboard for driving the agent and an OpenAI-compatible API server, with optional private networking via Tailscale.
 
@@ -38,13 +38,13 @@ Because of this, deployment requires you to set the dashboard **username and pas
 
 There are two ways to deploy Hermes Agent on Flux. Both produce the same app with the same configuration options — pick whichever suits you.
 
-#### Option A (Recommended): Deploy from hermes.runonflux.com
+#### Option A (Recommended): Deploy from runonflux.com/apps/hermes
 
-The dedicated portal at [**hermes.runonflux.com**](https://hermes.runonflux.com) walks you through deployment in a purpose-built wizard and gives you a built-in management dashboard afterwards. Hosting starts at **$4.02/month**, with your **first month free**.
+The dedicated portal at [**runonflux.com/apps/hermes**](https://runonflux.com/apps/hermes) walks you through deployment in a purpose-built wizard and gives you a built-in management dashboard afterwards. Hosting starts at **$5.49/month**, and the **first week is free** for customers new to Flux Cloud. After that you pay the same plan price every month; there is no introductory discount that runs out.
 
 1. **Sign in**
 
-* Visit [hermes.runonflux.com](https://hermes.runonflux.com) and log in — **Google** or **ZelCore** login is supported.
+* Visit [runonflux.com/apps/hermes](https://runonflux.com/apps/hermes) and log in — **Google** or **ZelCore** login is supported.
 * Click **Deploy** to open the deployment wizard.
 
 2. **Choose Plan**
@@ -207,6 +207,32 @@ It walks you through provider authentication and sets your main model.
 
 You can add multiple providers and switch the default model at any time. Without at least one provider credential, the model picker stays empty and the agent cannot complete tasks.
 
+#### Use any OpenAI-compatible provider
+
+Hermes is not limited to the providers in its built-in list. Any service that offers an **OpenAI-compatible API** works as a **custom endpoint**, with your own key. The provider bills you directly, the same as with OpenRouter or Anthropic.
+
+1. Open the Hermes dashboard, click **Keys**, and add a **custom endpoint**. Or run `/opt/hermes/.venv/bin/hermes model` in the Secure Terminal and pick the custom endpoint option.
+2. Enter the provider's **base URL**, your **API key** from that provider, and the **model name** exactly as the provider writes it.
+3. Pick a model that supports **tool calling**. Hermes uses tools on almost every task, and a model without tool calling will not get far.
+
+**Example: NēshaTech**
+
+[NēshaTech](https://www.neshatech.com) is an OpenAI-compatible inference provider. Its coordination layer runs on Flux, and the GPUs belong to independent operators. Create an API key on their site, then use:
+
+| Setting | Value |
+| --- | --- |
+| Base URL | `https://api.neshatech.com/api/v1` |
+| Models | `Qwen/Qwen4-35B-A3B` (tool calling) or `ibm-granite/granite-4.1-3b` |
+| API key | your NēshaTech key |
+
+NēshaTech's hosted Qwen4 accepts only reasoning effort `none`, and Hermes sends `medium` to a custom endpoint by default. Set it once in the Hermes chat:
+
+```
+/reasoning none --global
+```
+
+Prices and the current model list are on [NēshaTech's models endpoint](https://api.neshatech.com/api/v1/models). Flux does not operate NēshaTech, so questions about keys, billing or model output go to them. NēshaTech also has a guide for this setup: [Hosted Hermes with NēshaTech](https://www.neshatech.com/guides/hosted-hermes).
+
 ***
 
 ### The OpenAI-Compatible API Server
@@ -279,7 +305,7 @@ Tailscale state is stored inside the app's persistent volume, so the device keep
 
 Most day-to-day usage happens in the Hermes dashboard itself. For managing the deployment, you have two panels:
 
-**Dedicated portal — [hermes.runonflux.com](https://hermes.runonflux.com)**
+**Dedicated portal — [runonflux.com/apps/hermes](https://runonflux.com/apps/hermes)**
 
 If you deployed via the dedicated portal (or once your instance shows up there), its management panel gives you:
 
