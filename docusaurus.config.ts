@@ -204,6 +204,27 @@ const config: Config = {
           ],
         },
         {
+          title: 'Legal',
+          items: [
+            {
+              label: 'Terms of Service',
+              href: 'https://cloud.runonflux.com/legal/terms',
+            },
+            {
+              label: 'Acceptable Use Policy',
+              href: 'https://cloud.runonflux.com/legal/acceptable-use',
+            },
+            {
+              label: 'Privacy Notice',
+              href: 'https://cloud.runonflux.com/legal/privacy',
+            },
+            {
+              label: 'Terms and Policies',
+              to: '/resources/terms-and-policies',
+            },
+          ],
+        },
+        {
           title: 'Community',
           items: [
             {
