@@ -422,9 +422,8 @@ const sidebars: SidebarsConfig = {
           label: 'Flux API',
           href: 'https://docs.runonflux.io/fluxapi',
         },
+        'resources/terms-and-policies',
         // Note: Additional external links skipped:
-        // - Terms of Service (https://runonflux.com/terms-of-service/)
-        // - Privacy Policy (https://runonflux.com/privacy-policy/)
         // - Blog (https://runonflux.com/blog/)
         // - Support (https://support.runonflux.io/support/home)
       ],
